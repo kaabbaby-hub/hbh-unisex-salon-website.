@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-espresso: #141210;
+  --color-obsidian: #1d1a16;
+  --color-ink: #1c1815;
+  --color-muted-ink: #5c554c;
+  --color-ivory: #f8f5ef;
+  --color-parchment: #efeae0;
+  --color-stone-line: #d9d0c1;
+  --color-dark-line: #2f2a24;
+  --color-champagne: #c9ad66;
+  --color-gold-deep: #7d6226;
+  --color-gold-accent: #a6863e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Harmonized editorial tonal treatment for authentic salon photographs */
+.hbh-photo-tone {
+  filter: contrast(1.03) brightness(0.95) saturate(0.9) sepia(0.06);
+}
+
+.hbh-photo-tone-dark {
+  filter: contrast(1.06) brightness(0.86) saturate(0.84) sepia(0.08);
+}
+
+/* Subtle reveal animation (compositor-only, respects reduced motion) */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Hero initial entrance */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-enter-delay-1 {
+  animation-delay: 0.08s;
+}
+
+.hero-enter-delay-2 {
+  animation-delay: 0.16s;
+}
+
+.hero-enter-delay-3 {
+  animation-delay: 0.24s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-item,
+  .hero-enter,
+  .hero-enter-delay-1,
+  .hero-enter-delay-2,
+  .hero-enter-delay-3 {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Thin editorial scrollbars inside lightbox/select if needed */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

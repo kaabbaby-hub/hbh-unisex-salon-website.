@@ -1,0 +1,6 @@
+{
+  "name": "HBH Unisex Salon",
+  "description": "Official website for HBH Unisex Salon in Khairtabad and Banjara Hills, Hyderabad — hair, beauty, bridal, and salon services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
